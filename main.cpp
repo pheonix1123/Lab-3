@@ -3,55 +3,28 @@
 
 using namespace std;
 
-//Оголошення функцій
-void task_if37();
-void task_if11();
-void task_geom34();
-
-int main()
-{
-    int menu;
-
-    cout << "Choose task:" << endl;
-    cout << "1 - If37" << endl;
-    cout << "2 - If11" << endl;
-    cout << "3 - Geom34" << endl;
-    cout << "Your choice: ";
-    cin >> menu;
-
-    if (cin.fail())
-    {
-        cout << "Wrong input!" << endl;
-        return 0;
-    }
-
-    switch (menu)
-    {
-        case 1: task_if37(); break;
-        case 2: task_if11(); break;
-        case 3: task_geom34(); break;
-        default: cout << "Wrong choice!" << endl;
-    }
-
-    return 0;
-}
-
-//If37
-//Обчислити значення функції q(x) для заданого x
+/* Завдання If37
+Для заданого дійсного числа x знайти
+значення функції q, що приймає значення
+цілого типу:
+q = -2x, якщо x < 0;
+q = x² + 1, якщо 0 <= x <= 2;
+q = 5, якщо x > 2.
+*/
 void task_if37()
 {
     double x, q;
-
-    cout << "If37" << endl;
-    cout << "Enter x: ";
+    
+    cout << "Введіть значення х" << endl;
     cin >> x;
-
+    
+    //Перевіряємо правильність введення
     if (cin.fail())
     {
-        cout << "Wrong input!" << endl;
+        cout << "Помилка введення!" << endl;
         return;
     }
-
+    //Обчислюємо q залежно від значення x
     if (x < 0)
     {
         q = -2 * x;
@@ -60,34 +33,35 @@ void task_if37()
     {
         q = x * x + 1;
     }
-    else
+    else 
     {
         q = 5;
     }
+    
+    cout << "q = " << q << endl;
+}    
 
-    cout << "Result: " << q << endl;
-}
-
-//If11
-//Якщо числа різні, замінити їх на більше число
-//Якщо однакові, замінити обидва числа на нуль
+/* Завдання If11
+Дано два цілих числа A і B.
+Якщо вони різні, замінити обидва більшим.
+Якщо однакові, замінити обидва нулями.
+*/
 void task_if11()
 {
     int A, B;
-
-    cout << "If11" << endl;
-    cout << "Enter A: ";
+    
+    cout << "Введіть A: ";
     cin >> A;
-
-    cout << "Enter B: ";
+    
+    cout << "Введіть B: ";
     cin >> B;
-
+    
     if (cin.fail())
     {
-        cout << "Wrong input!" << endl;
+        cout << "Помилка введення!" << endl;
         return;
     }
-
+    //Порівнюємо числа та змінюємо їх значення
     if (A != B)
     {
         if (A > B)
@@ -104,63 +78,93 @@ void task_if11()
         A = 0;
         B = 0;
     }
-
     cout << "A = " << A << endl;
     cout << "B = " << B << endl;
 }
 
-//Geom34
-//Перевірити, чи належить точка зеленій області
+/*Завдання Geom34
+Дано точку (x, y) та радіус r.
+Перевірити, чи належить точка зеленій області.
+*/
 void task_geom34()
 {
     double r, x, y;
-
-    cout << "Geom34" << endl;
-    cout << "Enter r: ";
+    
+    cout << "Введіть радіус кола: ";
     cin >> r;
-
+    
     if (cin.fail() || r <= 0)
     {
-        cout << "Wrong radius!" << endl;
+        cout << "Помилка введення!" << endl;
         return;
     }
-
-    cout << "Enter x: ";
+    
+    cout << "Введіть координату x: ";
     cin >> x;
-
-    cout << "Enter y: ";
+    
+    cout << "Введіть координату y: ";
     cin >> y;
-
+    
     if (cin.fail())
     {
-        cout << "Wrong input!" << endl;
+        cout << "Помилка введення!" << endl;
         return;
     }
-
-    //Відстань до центра кола по осях
+    
+    //Обчислюємо допоміжні значення
     double d = r / sqrt(2.0);
-
-    //Перевірка попадання точки в коло
+    
     double circle = (x - d) * (x - d) + (y - d) * (y - d);
 
-    //Зелена частина кола праворуч
-    bool green1 = circle < r * r &&
-                  x > d &&
-                  y < x &&
-                  y > 2 * d - x;
-
-    //Зелений трикутник знизу ліворуч
-    bool green2 = x > -d &&
-                  x < 0 &&
-                  y < x &&
-                  y > -2 * d - x;
-
+    //Перевіряємо належність точки до зелених областей
+    bool green1 = circle < r * r && x > d && y < x && y > 2 * d - x;
+    
+    bool green2 = x > -d && x < 0 && y < x && y > -2 * d - x;
+    
     if (green1 || green2)
     {
-        cout << "Point belongs to green area" << endl;
+        cout << "Точка належить зеленій області" << endl;
     }
     else
     {
-        cout << "Point does not belong to green area" << endl;
+        cout << "Точка не належить зеленій області" << endl;
     }
+}
+
+int main()
+{
+    
+    int menu;
+
+    cout << "1 - If37" << endl;
+    cout << "2 - If11" << endl;
+    cout << "3 - Geom34" << endl;
+    cout << "Оберіть завдання: ";
+    cin >> menu;
+    
+    if (cin.fail())
+    {
+        cout << "Помилка введення!" << endl;
+        return 0;
+    }
+
+    switch (menu)
+    {
+        case 1:
+            task_if37();
+            break;
+            
+        case 2:    
+            task_if11();
+            break;
+            
+        case 3:
+            task_geom34();
+            break;
+            
+        default:
+            cout << "Помилка введення!" << endl;
+            
+    }
+    return 0;
 }
